@@ -188,7 +188,7 @@ Requirements:
 - Python 3 with Pillow (`sudo apt install python3-pil`)
 
 ```sh
-git clone <this repo> metro-mint-theme
+git clone https://github.com/PhillipMwaniki/metro-mint-theme.git
 cd metro-mint-theme
 
 python3 build.py            # Metro-Mint + Metro-Mint-Dark only
