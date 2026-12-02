@@ -56,8 +56,8 @@ def palette(src, dark):
     accent = re.search(r"@define-color theme_selected_bg_color (#[0-9a-fA-F]{6});", css).group(1)
     p = dict(DARK if dark else LIGHT)
     a = rgb(accent)
-    # white text unless the accent is too light for it (contrast < 3:1)
-    p["on_accent"] = "#ffffff" if (1.05 / (luminance(a) + 0.05)) >= 3 else "#1b1b1e"
+    # white text, as Mint-Y uses, unless the accent is too light for it (Sand)
+    p["on_accent"] = "#ffffff" if (1.05 / (luminance(a) + 0.05)) >= 2.5 else "#1b1b1e"
     p.update(accent=accent, red=MINT_RED, red_dark=hexs(darken(rgb(MINT_RED), 0.8)), orange=MINT_ORANGE)
     return p
 
@@ -192,6 +192,9 @@ def build(accent, dark, root):
     for css in dest.rglob("*.css"):
         t = flatten(square(css.read_text()))
         if css.parent.name in ("gtk-3.0", "gtk-4.0") and css.name.startswith("gtk"):
+            for var in ("theme_selected_fg_color", "selected_fg_color"):
+                t = re.sub(rf"(@define-color {var}) [^;]+;", rf"\1 {p['on_accent']};", t)
+            t = re.sub(r"(--accent-fg-color:\s*)[^;]+;", rf"\g<1>{p['on_accent']};", t)
             t += gtk_extra
         css.write_text(t)
 
