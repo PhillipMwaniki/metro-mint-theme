@@ -1,0 +1,79 @@
+
+/* ==========================================================================
+   Metro Mint — GTK overrides (appended after the squared Mint-Y base)
+   ========================================================================== */
+
+/* buttons: flat fills, 2px borders, no bevels */
+button, button.flat:hover, entry, spinbutton, combobox button, menubutton button {
+  box-shadow: none; text-shadow: none; -gtk-icon-shadow: none; }
+button:not(.flat):not(.titlebutton) { border-width: 2px; border-color: {btn_border}; background-image: none; }
+button:not(.flat):not(.titlebutton):hover { border-color: {fg_dim}; }
+button:not(.flat):not(.titlebutton):active, button:not(.flat):not(.titlebutton):checked {
+  background-color: {accent}; border-color: {accent}; color: {on_accent}; }
+button.suggested-action, button.default {
+  background-color: {accent}; border-color: {accent}; color: {on_accent}; }
+button.destructive-action { background-color: {red}; border-color: {red}; color: #ffffff; }
+
+/* entries: 2px frame that turns accent on focus */
+entry, spinbutton:not(.vertical) { border-width: 2px; }
+entry:focus, spinbutton:focus { border-color: {accent}; box-shadow: none; }
+
+/* square scale thumb */
+scale slider { border-radius: 0; min-width: 10px; min-height: 22px; margin: -9px -3px; background-color: {fg}; border-color: {fg}; }
+scale.vertical slider { min-width: 22px; min-height: 10px; margin: -3px -9px; }
+scale slider:hover, scale slider:active { background-color: {accent}; border-color: {accent}; }
+scale trough, scale fill, scale highlight, progressbar trough, progressbar progress, levelbar block {
+  border-radius: 0; }
+
+/* notebook tabs, pivot style: big light labels, accent rule on the current one */
+notebook > header tab { border-radius: 0; }
+notebook > header tab label { font-weight: 300; }
+notebook > header tab:checked label { font-weight: normal; }
+notebook > header.top > tabs > tab:checked { box-shadow: inset 0 -3px {accent}; }
+notebook > header.bottom > tabs > tab:checked { box-shadow: inset 0 3px {accent}; }
+notebook > header.left > tabs > tab:checked { box-shadow: inset 3px 0 {accent}; }
+notebook > header.right > tabs > tab:checked { box-shadow: inset -3px 0 {accent}; }
+
+/* header bars: flat, light-weight titles */
+headerbar, .titlebar { box-shadow: none; background-image: none; }
+headerbar .title, .titlebar .title { font-weight: 300; font-size: 1.1em; }
+
+/* caption buttons: wide flat rectangles; close turns Mint red */
+headerbar button.titlebutton, .titlebar button.titlebutton,
+headerbar button.titlebutton.close, headerbar button.titlebutton.maximize, headerbar button.titlebutton.minimize,
+.titlebar button.titlebutton.close, .titlebar button.titlebutton.maximize, .titlebar button.titlebutton.minimize {
+  min-width: 40px; margin: 0; padding: 8px 4px; border-radius: 0; border: none;
+  background-image: none; background-color: transparent; color: {fg_dim}; box-shadow: none; }
+headerbar button.titlebutton:hover, .titlebar button.titlebutton:hover,
+headerbar button.titlebutton.maximize:hover, headerbar button.titlebutton.minimize:hover,
+.titlebar button.titlebutton.maximize:hover, .titlebar button.titlebutton.minimize:hover {
+  background-image: none; background-color: {hover}; color: {fg}; }
+headerbar button.titlebutton:active, .titlebar button.titlebutton:active,
+headerbar button.titlebutton.maximize:active, headerbar button.titlebutton.minimize:active,
+.titlebar button.titlebutton.maximize:active, .titlebar button.titlebutton.minimize:active {
+  background-image: none; background-color: {accent}; color: {on_accent}; }
+headerbar button.titlebutton.close:hover, .titlebar button.titlebutton.close:hover {
+  background-image: none; background-color: {red}; color: #ffffff; }
+headerbar button.titlebutton.close:active, .titlebar button.titlebutton.close:active {
+  background-image: none; background-color: {red_dark}; color: #ffffff; }
+headerbar button.titlebutton.close:backdrop, .titlebar button.titlebutton.close:backdrop,
+headerbar button.titlebutton:backdrop, .titlebar button.titlebutton:backdrop {
+  background-image: none; color: {fg_dim}; }
+
+/* selection: solid accent bars, like Metro list views */
+row:selected, treeview.view:selected, iconview:selected, flowboxchild:selected {
+  background-color: {accent}; color: {on_accent}; }
+placessidebar row:selected, .sidebar row:selected { box-shadow: inset 4px 0 {on_accent/0.5}; }
+
+/* popovers & menus: square, bordered, no drop shadow */
+popover, popover.background, menu, .menu, .context-menu {
+  border-radius: 0; box-shadow: none; border: 1px solid {border}; }
+menu menuitem:hover, .menu menuitem:hover, modelbutton.flat:hover, popover modelbutton:hover {
+  background-color: {accent}; color: {on_accent}; }
+
+tooltip, tooltip.background { border-radius: 0; box-shadow: none; }
+headerbar button.suggested-action, .titlebar button.suggested-action,
+headerbar button.suggested-action:hover, .titlebar button.suggested-action:hover {
+  background-image: none; background-color: {accent}; border-color: {accent}; color: {on_accent}; box-shadow: none; }
+headerbar button.destructive-action, .titlebar button.destructive-action {
+  background-image: none; background-color: {red}; border-color: {red}; color: #ffffff; }

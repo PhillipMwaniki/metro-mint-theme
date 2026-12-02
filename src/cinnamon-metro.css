@@ -1,0 +1,235 @@
+
+/* ==========================================================================
+   Metro Mint — Cinnamon overrides (appended after the squared Mint-Y base)
+   Flat surfaces, square edges, solid accent fills, light-weight type.
+   ========================================================================== */
+
+/* ---- panel ---------------------------------------------------------------- */
+#panel { font-weight: normal; }
+.panel-top, .panel-bottom, .panel-left, .panel-right {
+  background-color: {panel};
+  box-shadow: none; }
+.panel-top    { border-bottom: 1px solid {panel_edge}; }
+.panel-bottom { border-top: 1px solid {panel_edge}; }
+.panel-left   { border-right: 1px solid {panel_edge}; }
+.panel-right  { border-left: 1px solid {panel_edge}; }
+
+.applet-box { border-radius: 0; transition-duration: 0; }
+.applet-box:hover, .applet-box:checked {
+  background-color: {hover}; color: {fg}; }
+
+/* window lists: a full-width accent bar marks running/active apps */
+.window-list-item-box, .grouped-window-list-item-box {
+  font-weight: normal; border-radius: 0; transition-duration: 0;
+  color: {fg_dim}; }
+.window-list-item-box.top, .window-list-item-box.bottom,
+.grouped-window-list-item-box.top, .grouped-window-list-item-box.bottom {
+  border-bottom-width: 3px; }
+.window-list-item-box:hover, .window-list-item-box:groupFocus,
+.grouped-window-list-item-box:hover, .grouped-window-list-item-box:focus {
+  color: {fg}; background-color: {hover}; }
+.window-list-item-box:active, .window-list-item-box:checked,
+.window-list-item-box:focus, .window-list-item-box:running,
+.grouped-window-list-item-box:active, .grouped-window-list-item-box:checked {
+  color: {fg}; border-color: {accent}; background-color: {surface2}; }
+.window-list-item-box .progress, .grouped-window-list-item-box .progress {
+  background-color: {accent/0.85}; }
+.window-list-item-demands-attention, .grouped-window-list-item-demands-attention {
+  background-gradient-start: {orange}; background-gradient-end: {orange}; }
+
+.grouped-window-list-badge { border-radius: 0; background-color: {accent}; }
+.grouped-window-list-notifications-badge-label,
+.grouped-window-list-number-label { color: {on_accent}; }
+
+.window-list-preview, .grouped-window-list-thumbnail-menu {
+  border-radius: 0; border: 1px solid {border}; background-color: {surface}; }
+.grouped-window-list-thumbnail-menu .item-box:outlined,
+.grouped-window-list-thumbnail-menu .item-box:selected {
+  border-radius: 0; border: 2px solid {accent}; background-color: {hover}; }
+
+/* workspace switcher: plain squares, current one filled */
+.workspace-switcher .workspace-button,
+.workspace-graph { border-radius: 0; }
+.workspace-switcher .workspace-button:outlined,
+.workspace-graph:active { background-color: {accent}; color: {on_accent}; border-color: {accent}; }
+.workspace-graph .windows { border-radius: 0; }
+
+/* ---- popup menus ---------------------------------------------------------- */
+.menu, .popup-combo-menu {
+  background-color: {surface};
+  border: 1px solid {border};
+  border-radius: 0;
+  box-shadow: none; }
+.menu-top, .menu-bottom, .menu-left, .menu-right { border-radius: 0; }
+.popup-sub-menu { background-color: {surface2}; border-radius: 0; }
+
+.popup-menu-item, .popup-combobox-item { padding: .5em 1.75em; }
+.popup-menu-item:active, .popup-combobox-item:hover {
+  color: {on_accent}; background-color: {accent}; }
+.popup-menu-item:active .popup-inactive-menu-item { color: {on_accent}; }
+.popup-separator-menu-item {
+  -gradient-start: {border}; -gradient-end: {border}; }
+
+/* ---- main menu: the sidebar is a "start" strip in the accent colour ------- */
+.appmenu-sidebar, .menu-top .appmenu-sidebar, .menu-bottom .appmenu-sidebar,
+.menu-left .appmenu-sidebar, .menu-right .appmenu-sidebar {
+  background-color: {accent};
+  color: {on_accent};
+  border-radius: 0; border-width: 0; }
+.appmenu-sidebar StLabel, .appmenu-sidebar StIcon { color: {on_accent}; }
+.appmenu-sidebar-user-box StLabel { font-weight: 300; font-size: 1.25em; }
+.appmenu-sidebar .popup-separator-menu-item {
+  -gradient-start: {on_accent/0.3}; -gradient-end: {on_accent/0.3}; }
+.appmenu-sidebar-button {
+  border-radius: 0; border: 2px solid transparent; margin: 0 8px; }
+.appmenu-sidebar-button:hover {
+  background-color: {on_accent/0.16}; border: 2px solid {on_accent/0.55}; }
+
+.appmenu-system-button, .appmenu-sidebar .appmenu-system-button {
+  border-radius: 0; border: 2px solid transparent;
+  background-color: {on_accent/0.16}; color: {on_accent}; }
+.appmenu-system-button-lock:hover, .appmenu-system-button-logout:hover,
+.appmenu-sidebar .appmenu-system-button-lock:hover,
+.appmenu-sidebar .appmenu-system-button-logout:hover {
+  background-color: {on_accent/0.3}; border-color: {on_accent/0.6}; }
+.appmenu-system-button-shutdown, .appmenu-sidebar .appmenu-system-button-shutdown {
+  background-color: {red}; color: #ffffff; }
+.appmenu-system-button-shutdown:hover, .appmenu-sidebar .appmenu-system-button-shutdown:hover {
+  background-color: {red_dark}; border-color: #ffffff; color: #ffffff; }
+
+.appmenu-category-button, .appmenu-category-button-greyed, .appmenu-category-button-selected,
+.appmenu-application-button, .appmenu-application-button-selected {
+  border-radius: 0; }
+.appmenu-category-button:hover { background-color: {hover}; }
+.appmenu-category-button-selected {
+  background-color: {surface2}; box-shadow: inset 4px 0 0 0 {accent}; }
+.appmenu-application-button-selected {
+  background-color: {accent}; color: {on_accent}; }
+.appmenu-application-button-selected .appmenu-application-button-description { color: {on_accent/0.8}; }
+.appmenu-application-button:highlighted { font-weight: normal; color: {accent}; }
+
+#appmenu-search-entry, #menu-search-entry {
+  border-radius: 0;
+  border: 2px solid {border};
+  background-color: {field};
+  color: {fg};
+  box-shadow: none; }
+#appmenu-search-entry:focus, #appmenu-search-entry:hover,
+#menu-search-entry:focus, #menu-search-entry:hover {
+  border: 2px solid {accent}; background-color: {field}; box-shadow: none; }
+
+/* ---- entries, buttons, sliders ------------------------------------------- */
+StEntry { border-radius: 0; box-shadow: none; border-width: 2px; }
+StEntry:focus { border-color: {accent}; }
+
+.slider {
+  -slider-height: 6px;
+  -slider-background-color: {track};
+  -slider-border-color: transparent;
+  -slider-active-background-color: {accent};
+  -slider-active-border-color: transparent;
+  -slider-border-width: 0;
+  -slider-handle-radius: 0;
+  -slider-handle-border-width: 0; }
+
+.modal-dialog-button, .notification-button, .notification-icon-button,
+.dialog .dialog-button, .sound-player StButton, .calendar-change-month-back,
+.calendar-change-month-forward { border-radius: 0; box-shadow: none; }
+.modal-dialog-button:hover, .notification-button:hover, .notification-icon-button:hover {
+  background-color: {hover}; }
+.modal-dialog-button:focus, .modal-dialog-button:default,
+.dialog .dialog-button:default, .dialog .dialog-button:focus:default {
+  border: 2px solid {accent}; background-color: {accent}; color: {on_accent}; }
+.dialog .dialog-button {
+  border: 2px solid {border}; background-color: {surface2}; color: {fg}; }
+.dialog .dialog-button:hover { border-color: {fg_dim}; background-color: {hover}; }
+.dialog .dialog-button:destructive-action {
+  border-color: {red}; background-color: {red}; color: #ffffff; }
+
+/* ---- dialogs: square with a heavy accent rule across the top ------------- */
+.dialog, .modal-dialog, .run-dialog, .prompt-dialog, .cinnamon-dialog {
+  border-radius: 0;
+  border: 0 solid {accent};
+  border-top-width: 4px;
+  background-color: {surface};
+  box-shadow: none; }
+.message-dialog-title, .prompt-dialog-headline, .run-dialog-label {
+  font-weight: 300; font-size: 1.6em; }
+
+/* ---- notifications: tile toast with a thick accent edge -------------------- */
+#notification {
+  /* St paints one colour for all sides, so only the accent edge gets a width */
+  border-radius: 0;
+  border: 0 solid {accent};
+  border-left-width: 6px;
+  box-shadow: none;
+  background-color: {surface}; }
+#notification .notification-title, #notification StLabel.notification-title {
+  font-weight: normal; font-size: 1.15em; }
+.popup-menu #notification { border-image: none; }
+.notification-applet-container #notification { border-left-width: 4px; }
+
+/* ---- tooltips ------------------------------------------------------------- */
+#Tooltip {
+  border-radius: 0;
+  border: 1px solid {border};
+  background-color: {surface};
+  color: {fg};
+  padding: 6px 10px; }
+
+/* ---- OSDs: flat dark slabs, accent level bar ----------------------------- */
+.workspace-switch-osd, .info-osd, .media-keys-osd, .osd-window {
+  border-radius: 0;
+  border: none;
+  background-color: {osd/0.96}; color: #ffffff; }
+.media-keys-osd .level {
+  -barlevel-height: 8px;
+  -barlevel-background-color: rgba(255, 255, 255, 0.18);
+  -barlevel-active-background-color: {accent};
+  -barlevel-amplify-color: {orange}; }
+.media-keys-osd StIcon, .media-keys-osd StLabel { color: #ffffff; }
+.workspace-switch-osd-indicator { border-radius: 0; background-color: rgba(255, 255, 255, 0.2); }
+.workspace-switch-osd-indicator:active { background-color: {accent}; }
+
+/* ---- alt-tab -------------------------------------------------------------- */
+.switcher-list {
+  border-radius: 0; border: none;
+  background-color: {osd/0.94}; color: #ffffff; }
+.switcher-list .item-box { border-radius: 0; border: 2px solid transparent; }
+.switcher-list .item-box:outlined { border: 2px solid {accent}; }
+.switcher-list .item-box:selected {
+  border: 2px solid {accent}; background-color: {accent/0.35}; }
+
+/* ---- calendar ------------------------------------------------------------- */
+.calendar-day-base, .calendar-day, .calendar-today,
+.calendar-today-home-button-enabled, .calendar-day-with-events { border-radius: 0; }
+.calendar-today, .calendar-today:active, .calendar-today:selected {
+  background-color: {accent}; color: {on_accent}; font-weight: bold; }
+.calendar-day-base:hover, .calendar-day-base:active, .calendar-day-base:selected {
+  border-radius: 0; }
+.calendar-today-day-label { font-weight: 300; font-size: 2.2em; }
+.calendar-today-date-label { font-weight: normal; }
+.calendar-month-label { font-weight: 300; font-size: 1.3em; }
+
+/* ---- expo / scale / tile preview ------------------------------------------ */
+.tile-preview, .tile-hud {
+  border-radius: 0;
+  border: 2px solid {accent};
+  background-color: {accent/0.25}; }
+.expo-workspace-thumbnail-frame, .expo-workspace-thumbnail-frame#active {
+  border-radius: 0; }
+.expo-workspace-thumbnail-frame#active { border: 4px solid {accent}; }
+.window-caption { border-radius: 0; background-color: {osd/0.9}; }
+
+/* ---- desklets & sound player --------------------------------------------- */
+.desklet, .desklet-with-borders, .desklet-with-borders-and-header, .desklet-header {
+  border-radius: 0; box-shadow: none; }
+.sound-player-overlay { border-radius: 0; }
+.sound-player .slider { -slider-handle-radius: 0; }
+
+/* ---- scrollbars ----------------------------------------------------------- */
+StScrollBar StButton#vhandle, StScrollBar StButton#hhandle {
+  border-radius: 0; background-color: {fg_dim/0.6}; border: none; }
+StScrollBar StButton#vhandle:hover, StScrollBar StButton#hhandle:hover {
+  background-color: {accent}; }
+StScrollBar StBin#trough { border-radius: 0; background-color: transparent; }
