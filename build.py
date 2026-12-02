@@ -177,6 +177,51 @@ def metacity(dest, p, dark):
     (wm / "thumbnail.png").unlink(missing_ok=True)
 
 
+# ---- theme-chooser thumbnails -----------------------------------------------------
+def thumbnails(dest, p):
+    """Small previews shown in System Settings > Themes, drawn in the variant's colours."""
+    acc, on = rgb(p["accent"]), rgb(p["on_accent"])
+    fg, dim, bg = rgb(p["fg"]), rgb(p["fg_dim"]), rgb(p["surface"])
+
+    # desktop: a panel with a Start tile and running apps underlined in the accent
+    im = Image.new("RGB", (247, 60), rgb(p["panel"]))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 59, 59], fill=acc)
+    d.rectangle([12, 12, 47, 27], fill=on)            # wide tile
+    d.rectangle([12, 32, 27, 47], fill=on)            # two small tiles below
+    d.rectangle([32, 32, 47, 47], outline=on, width=3)
+    for i, c in enumerate((rgb(p["hover"]), rgb(p["surface2"]), rgb(p["surface2"]))):
+        x = 72 + i * 58
+        d.rectangle([x, 8, x + 49, 51], fill=c)
+        d.rectangle([x + 13, 16, x + 36, 39], outline=fg, width=3)
+        d.rectangle([x, 52, x + 49, 59], fill=acc if i < 2 else rgb(p["panel"]))
+    im.save(dest / "cinnamon/thumbnail.png")
+
+    # apps: a framed button, a checked square checkbox and an on switch
+    im = Image.new("RGB", (120, 35), bg)
+    d = ImageDraw.Draw(im)
+    d.rectangle([5, 6, 64, 28], outline=rgb(p["btn_border"]), width=2)
+    d.rectangle([20, 16, 49, 18], fill=fg)
+    d.rectangle([71, 10, 84, 23], fill=acc)
+    d.line([(74, 17), (77, 20), (82, 13)], fill=on, width=2)
+    d.rectangle([90, 10, 115, 23], outline=fg, width=2)
+    d.rectangle([93, 13, 107, 20], fill=acc)
+    d.rectangle([109, 10, 115, 23], fill=fg)
+    im.save(dest / "gtk-3.0/thumbnail.png")
+
+    # window borders: flat title bar with wide buttons, close in Mint red
+    im = Image.new("RGB", (100, 32), rgb(p["surface2"]))
+    d = ImageDraw.Draw(im)
+    d.rectangle([8, 13, 40, 17], fill=dim)
+    d.rectangle([34, 0, 55, 31], fill=rgb(p["hover"]))
+    d.line([(40, 16), (49, 16)], fill=fg, width=2)
+    d.rectangle([62, 11, 71, 20], outline=fg, width=2)
+    d.rectangle([78, 0, 99, 31], fill=rgb(p["red"]))
+    d.line([(84, 11), (93, 20)], fill=(255, 255, 255), width=2)
+    d.line([(84, 20), (93, 11)], fill=(255, 255, 255), width=2)
+    im.save(dest / "metacity-1/thumbnail.png")
+
+
 # ---- build -------------------------------------------------------------------------
 def build(accent, dark, root):
     base = "Mint-Y" + ("-Dark" if dark else "") + (f"-{accent}" if accent else "")
@@ -209,6 +254,7 @@ def build(accent, dark, root):
         draw_switch(png, p, dark)
 
     metacity(dest, p, dark)
+    thumbnails(dest, p)
     (dest / "index.theme").write_text(
         f"[Desktop Entry]\nType=X-GNOME-Metatheme\nName={name}\n"
         f"Comment=Metro-style flat theme in the Linux Mint palette (from {base})\nEncoding=UTF-8\n\n"
